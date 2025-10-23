@@ -106,16 +106,3 @@ class Plot:
             x_val = np.take(x_data, event.ind)[0]
             # y_val = np.take(y_data, event.ind)[0]
             self._open_log_viewer(line_number=x_val)
-
-    def _open_log_viewer(self, line_number=None):
-        cmd = self._conf.general.log_open_cmd
-        shell = self._conf.general.shell
-        if cmd:
-            cmd = cmd.format(line_number=line_number, path=self._log_path)
-            subprocess.Popen(shlex.split(cmd), shell=shell)
-        else:  # Rely on the default program of the OS
-            if sys.platform == "win32":
-                os.startfile(self._log_path)
-            else:
-                opener = "open" if sys.platform == "darwin" else "xdg-open"
-                subprocess.Popen([opener, self._log_path], shell=shell)
